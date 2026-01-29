@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momkins - Delicious Snacks for Every Moment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            background: white;
+            color: #FF6B35;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 80px 20px;
+            background: #FFF8F0;
+        }
+
+        .products h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #FF6B35;
+            margin-bottom: 50px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-card:nth-child(1) .product-icon {
+            background: linear-gradient(135deg, #FFD93D 0%, #F7931E 100%);
+        }
+
+        .product-card:nth-child(2) .product-icon {
+            background: linear-gradient(135deg, #FF6B9D 0%, #C9184A 100%);
+        }
+
+        .product-card:nth-child(3) .product-icon {
+            background: linear-gradient(135deg, #6BCF7F 0%, #4CAF50 100%);
+        }
+
+        .product-card:nth-child(4) .product-icon {
+            background: linear-gradient(135deg, #A8DADC 0%, #457B9D 100%);
+        }
+
+        .product-card h3 {
+            color: #FF6B35;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .product-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 20px;
+            background: white;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            color: #FF6B35;
+            margin-bottom: 30px;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #F7931E 0%, #FF6B35 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-button {
+            background: white;
+            color: #FF6B35;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .contact-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .products h2, .about h2, .contact h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>🍪 Momkins</h1>
+        <p>Snacks That Make Every Moment Delicious!</p>
+        <a href="#products" class="cta-button">Explore Our Snacks</a>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2>Our Delicious Range</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-icon">🍪</div>
+                <h3>Crunchy Cookies</h3>
+                <p>Golden-baked perfection with chocolate chips and wholesome goodness in every bite.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🥨</div>
+                <h3>Savory Pretzels</h3>
+                <p>Twisted, salted, and perfectly crispy. The ultimate savory snack for any time.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🍿</div>
+                <h3>Popcorn Bliss</h3>
+                <p>Light, fluffy, and bursting with flavor. Movie nights just got better!</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🥜</div>
+                <h3>Nutty Mix</h3>
+                <p>A premium blend of roasted nuts with a hint of honey. Energy in every handful.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>About Momkins</h2>
+        <p>
+            At Momkins, we believe that snacking should be a joyful experience. Founded with a passion for creating 
+            delicious, high-quality snacks, we use only the finest ingredients to bring you treats that taste like 
+            home. Every bite is crafted with love, just like Mom used to make. From our kitchen to your heart, 
+            Momkins is here to make your snack time special.
+        </p>
+    </section>
+
+    <!-- Contact/CTA Section -->
+    <section class="contact">
+        <h2>Ready to Snack?</h2>
+        <p>Join thousands of happy snackers and discover your new favorite treat!</p>
+        <a href="mailto:hello@momkins.com" class="contact-button">Get in Touch</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Momkins. Made with ❤️ and lots of snacks.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
